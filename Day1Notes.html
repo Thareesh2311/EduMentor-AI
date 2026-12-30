@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduMentor AI – Day 1 Notes & Interview Prep</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.6; max-width: 900px; margin: 2rem auto; padding: 0 1rem; color: #1f2937; }
+    h1, h2, h3 { color: #0f172a; }
+    code, pre { background: #f1f5f9; border-radius: 6px; padding: 0.2rem 0.4rem; font-family: Consolas, monospace; }
+    pre { padding: 1rem; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #cbd5e1; padding: 0.5rem 0.75rem; text-align: left; }
+    th { background: #f8fafc; }
+    .badge { display: inline-block; background: #dcfce7; color: #166534; padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 0.85rem; }
+    .warn { background: #fef9c3; color: #854d0e; padding: 0.75rem; border-left: 4px solid #eab308; }
+    .done { color: #166534; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>EduMentor AI — Day 1 Preparation Notes</h1>
+  <p><strong>Project:</strong> EduMentor AI – Intelligent Learning &amp; Student Performance Platform</p>
+  <p><strong>Stack:</strong> MongoDB Atlas, Express.js 5.3, React (Vite), Node.js 22 (CommonJS)</p>
+  <p><strong>Deadline:</strong> Jan 2, 7:35 PM (72 hours from Dec 30, 7:35 PM)</p>
+
+  <h2>1. What Was Built on Day 1</h2>
+  <ul>
+    <li>Separate <code>client/</code> and <code>server/</code> architecture</li>
+    <li>Express 5 server with global middleware:
+      <ul>
+        <li><code>helmet()</code> security headers + <code>x-powered-by</code> disabled</li>
+        <li>Explicit CORS allowlist from <code>ALLOWED_ORIGINS</code></li>
+        <li><code>express.json({ limit: '1mb' })</code> &amp; urlencoded parsing</li>
+        <li>Rate limiting (300 req / 15 min) on <code>/api</code></li>
+        <li>404 handler &amp; 4-argument global error handler (malformed JSON → 400)</li>
+      </ul>
+    </li>
+    <li>Health route: <code>GET /api/health</code></li>
+    <li>MongoDB Atlas connection via <code>server/config/db.js</code> + Mongoose 9</li>
+  </ul>
+
+  <h2>2. Key Concepts to Explain in Interview</h2>
+  <table>
+    <tr><th>Concept</th><th>Explanation</th></tr>
+    <tr>
+      <td>Why Express if Node.js exists?</td>
+      <td>Node.js is a runtime with low-level <code>http</code> primitives. Express is a framework on top that provides routing, middleware chaining, body parsing, and structured error handling so we don't hand-roll HTTP boilerplate.</td>
+    </tr>
+    <tr>
+      <td>Middleware order</td>
+      <td><code>helmet → cors → body parsers → rate limiter → routes → 404 → error handler</code>. CORS must handle OPTIONS preflight before routes; error handler must be last with 4 arguments <code>(err, req, res, next)</code>.</td>
+    </tr>
+    <tr>
+      <td>Request-response lifecycle (Login)</td>
+      <td>React sends POST JSON → Express parses body → validates → Mongoose queries MongoDB → bcrypt verifies hash → JWT signed &amp; returned → React stores token and routes to dashboard.</td>
+    </tr>
+    <tr>
+      <td>Why separate <code>config/db.js</code>?</td>
+      <td>Keeps database connection logic reusable, testable, and cleanly separated from server bootstrapping. Fails fast with <code>process.exit(1)</code> if MongoDB is unreachable.</td>
+    </tr>
+  </table>
+
+  <h2>3. Code0 AI Development Log (Activities 1 &amp; 2)</h2>
+  <table>
+    <tr><th>#</th><th>Task</th><th>Prompt Summary</th><th>Code0 Suggestion</th><th>Independent Verification</th><th>Outcome</th></tr>
+    <tr>
+      <td>1</td>
+      <td>Architecture analysis</td>
+      <td>MERN architecture for EduMentor AI with student/teacher roles, PDFs, quizzes, AI Q&amp;A; no code generation.</td>
+      <td>Single Express app, MongoDB collections (Users, Materials, Quizzes, Attempts, Recommendations), Vite/React, Zod/Vitest suggestions, RAG for AI.</td>
+      <td>Compared against assessment scope and 72-hour limit; rejected overengineering; kept core collections and separate client/server structure.</td>
+      <td>Adopted core architecture; deferred advanced RAG/AI to Level 2 after core CRUD works.</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Express server security &amp; structure review</td>
+      <td>Review Express 5.3 minimal server: cors, json, health, 404, error handler; suggest ordering, security, structure without rewriting.</td>
+      <td>Add helmet, disable x-powered-by, rate limiting, 1mb body limit, explicit CORS origins, SyntaxError→400, split app/server, ApiError class, trust proxy, compression.</td>
+      <td>Ran PowerShell checks: confirmed helmet headers, no X-Powered-By, CORS allowed vs disallowed origin behavior, RateLimit headers, 404 response, malformed JSON → 400.</td>
+      <td>Adopted helmet, rate limit, body limit, explicit CORS, JSON 400 handler. Deferred app/server split, ApiError class, compression, trust proxy to Day 2–3.</td>
+    </tr>
+  </table>
+
+  <h2>4. Commands Cheat Sheet</h2>
+  <pre>
+# Start backend dev server
+cd server
+npm run dev
+
+# Test health
+Invoke-RestMethod http://localhost:5000/api/health
+
+# Check headers
+$r = Invoke-WebRequest http://localhost:5000/api/health -UseBasicParsing
+$r.Headers
+  </pre>
+
+  <div class="warn">
+    <strong>Security Reminder:</strong> Never commit <code>.env</code>. Always verify <code>git status</code> does not list <code>.env</code> before committing. Rotate any credentials accidentally shown in screenshots.
+  </div>
+
+  <h2>5. Day 1 Remaining Checklist (Auth Milestone)</h2>
+  <ul>
+    <li>Push initial backend to public GitHub repo</li>
+    <li>Create <code>models/User.js</code> (bcrypt pre-save hook, role enum, unique email)</li>
+    <li>Create <code>controllers/authController.js</code> (register/login)</li>
+    <li>Create <code>routes/authRoutes.js</code> &amp; mount at <code>/api/auth</code></li>
+    <li>Create <code>middleware/authMiddleware.js</code> (JWT verify + role guard)</li>
+    <li>Document Code0 Activity 3 (User schema &amp; auth review)</li>
+  </ul>
+</body>
+</html>

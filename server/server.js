@@ -4,6 +4,7 @@ const cors = require('cors');
 const helmet = require('helmet');                        
 const {rateLimit} = require('express-rate-limit');     
 const connectDB = require('./config/db');
+const authRoutes = require('./routes/authRoutes');
 
 const app = express();
 
@@ -39,6 +40,8 @@ app.get('/api/health', (req, res) => {
 });
 
 // ---- Routers (mount your routers here, e.g. app.use('/api/auth', authRouter)) ----
+app.use('/api/auth', authRoutes);
+
 
 // ---- 404 handler ----
 const notFound = (req, res, next) => {
@@ -48,9 +51,15 @@ app.use(notFound);
 
 // ---- Global error handler (MUST be last, must have 4 args) ----
 const errorHandler = (err, req, res, next) => {
-  // Malformed JSON body → 400, not 500
   if (err instanceof SyntaxError && err.status === 400 && 'body' in err) {
     return res.status(400).json({ error: 'Invalid JSON in request body' });
+  }
+  if (err.name === 'ValidationError') {
+    const messages = Object.values(err.errors).map((e) => e.message);
+    return res.status(400).json({ error: messages.join(', ') });
+  }
+  if (err.code === 11000) {
+    return res.status(409).json({ error: 'Duplicate field value: email already exists' });
   }
   console.error(err.stack);
   const status = err.status || err.statusCode || 500;
