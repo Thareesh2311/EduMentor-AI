@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+
+# environment
+.env
+.env.local
+
+# uploads (keep folder, ignore files)
+server/uploads/*
+!server/uploads/.gitkeep
+
+# build output
+dist/
+build/
+
+# editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+# logs
+*.log
+npm-debug.log*
