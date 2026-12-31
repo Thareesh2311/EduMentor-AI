@@ -498,3 +498,12 @@ Code0 was not used to blindly generate the entire project. Suggestions were revi
 
 ---
 
+## Author
+
+**Thareesh Kumar**
+
+Software Developer Intern Assessment — Frigga Cloud Labs
+
+- **GitHub:** [Thareesh2311/EduMentor-AI](https://github.com/Thareesh2311/EduMentor-AI)
+
+---
