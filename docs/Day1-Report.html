@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduMentor AI — Day 1 Development Report</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --primary: #2563eb;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --warn-bg: #fef9c3;
+      --warn-text: #854d0e;
+      --bad-bg: #fee2e2;
+      --bad-text: #991b1b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    header {
+      background: #0f172a;
+      color: #fff;
+      padding: 2rem 1.25rem;
+      border-bottom: 4px solid var(--primary);
+    }
+    header .inner { max-width: 1080px; margin: 0 auto; }
+    header h1 { margin: 0 0 0.35rem; font-size: 1.8rem; }
+    header p { margin: 0.2rem 0; color: #cbd5e1; }
+    h2 {
+      margin-top: 2.25rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid #e2e8f0;
+      font-size: 1.35rem;
+    }
+    h3 { margin-top: 1.5rem; font-size: 1.05rem; color: #0f172a; }
+    .card {
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin: 1rem 0;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1rem 0; }
+    .stat { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; }
+    .stat .label { font-size: 0.8rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.04em; }
+    .stat .value { font-size: 1.5rem; font-weight: 700; margin-top: 0.25rem; }
+    table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; background: #fff; }
+    th, td { border: 1px solid #e2e8f0; padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; font-size: 0.93rem; }
+    th { background: #f1f5f9; font-weight: 600; }
+    code, pre { font-family: Consolas, "Courier New", monospace; }
+    code { background: #f1f5f9; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.9em; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.85rem; }
+    .badge { display: inline-block; padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .ok { background: var(--ok-bg); color: var(--ok-text); }
+    .warn { background: var(--warn-bg); color: var(--warn-text); }
+    .todo { background: #e0e7ff; color: #3730a3; }
+    .bad { background: var(--bad-bg); color: var(--bad-text); }
+    ul, ol { margin: 0.4rem 0 0.8rem 1.25rem; }
+    li { margin-bottom: 0.3rem; }
+    .alert {
+      background: #fef2f2;
+      border-left: 5px solid #dc2626;
+      padding: 0.85rem 1rem;
+      border-radius: 6px;
+      margin: 1rem 0;
+      color: #7f1d1d;
+    }
+    .note {
+      background: #eff6ff;
+      border-left: 5px solid #2563eb;
+      padding: 0.85rem 1rem;
+      border-radius: 6px;
+      margin: 1rem 0;
+    }
+    footer { margin-top: 3rem; color: var(--muted); font-size: 0.85rem; text-align: center; }
+    @media print {
+      header { background: #fff; color: #000; border-bottom: 2px solid #000; }
+      header p { color: #333; }
+      body { background: #fff; }
+      .card, .stat { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="inner">
+      <h1>EduMentor AI — Day 1 Development Report</h1>
+      <p><strong>Project:</strong> EduMentor AI – Intelligent Learning &amp; Student Performance Platform</p>
+      <p><strong>Assessment:</strong> Frigga Cloud Labs – Software Developer Intern (72-hour technical assessment)</p>
+      <p><strong>Stack:</strong> MongoDB Atlas · Express.js 5.3 · React (Vite) · Node.js 22 · Mongoose 9.14 (CommonJS)</p>
+      <p><strong>Repository:</strong> https://github.com/Thareesh2311/EduMentor-AI</p>
+      <p><strong>Report Date:</strong> Dec 31, 2026 (02:10 AM IST) · <strong>Deadline:</strong> Jan 2, 2026 (7:35 PM IST)</p>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="grid">
+      <div class="stat"><div class="label">Backend Core</div><div class="value">100% <span class="badge ok">Done</span></div></div>
+      <div class="stat"><div class="label">Frontend Auth Shell</div><div class="value">100% <span class="badge ok">Done</span></div></div>
+      <div class="stat"><div class="label">Overall Completion</div><div class="value">~65%</div></div>
+      <div class="stat"><div class="label">Time Remaining</div><div class="value">~65 Hours</div></div>
+    </div>
+
+    <div class="alert">
+      <strong>Security Action Required Before Final Submission:</strong>
+      Credentials in <code>server/.env</code> were visible in terminal/editor screenshots during debugging.
+      Before final push: rotate the MongoDB Atlas database user password and generate a new 64-character <code>JWT_SECRET</code>.
+      Confirm <code>.env</code> is never tracked by Git.
+    </div>
+
+    <h2>1. What Was Built &amp; Verified Today</h2>
+
+    <div class="card">
+      <h3>A. Backend Foundation &amp; Security Middleware</h3>
+      <ul>
+        <li>Express 5 server with CommonJS setup and nodemon dev script.</li>
+        <li>Middleware order: <code>helmet()</code> → <code>cors({ origin: allowedOrigins, credentials: true })</code> → <code>express.json({ limit: '1mb' })</code> → <code>express.urlencoded(...)</code> → rate limiter (300 req / 15 min) → routes → 404 → 4-arg error handler.</li>
+        <li><code>app.disable('x-powered-by')</code> verified absent in response headers.</li>
+        <li>Global error handler maps: malformed JSON → 400, <code>MulterError</code> (file size / unexpected field) → 400, Mongoose <code>ValidationError</code> → 400, <code>CastError</code> (invalid ObjectId) → 400, duplicate key <code>11000</code> → 409.</li>
+        <li>Health endpoint: <code>GET /api/health</code> returning status, service, timestamp.</li>
+        <li>MongoDB Atlas connected via <code>config/db.js</code> with fail-fast exit on connection error.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>B. Authentication &amp; Role-Based Access Control</h3>
+      <ul>
+        <li><strong>User model</strong> (<code>models/User.js</code>): <code>name</code> (required, trim, max 100), <code>email</code> (required, unique, lowercase, trim, regex), <code>password</code> (required, min 8, <code>select: false</code>), <code>role</code> (<code>enum: ['student','teacher']</code>, default <code>student</code>), <code>timestamps: true</code>.</li>
+        <li><strong>bcryptjs pre-save hook</strong> hashes only when <code>this.isModified('password')</code> with cost 12 (no callback <code>next()</code> in async hook, Mongoose 9 pattern).</li>
+        <li><strong>Instance method</strong> <code>comparePassword(candidate)</code> using <code>bcrypt.compare</code>.</li>
+        <li><strong><code>toJSON</code> transform</strong> removes <code>password</code>, <code>__v</code>, maps <code>_id</code> → <code>id</code>.</li>
+        <li><strong>JWT utils</strong> (<code>utils/jwt.js</code>): <code>signToken</code> (7d expiry) and <code>verifyToken</code> using <code>process.env.JWT_SECRET</code>.</li>
+        <li><strong>Middleware</strong> (<code>middleware/auth.js</code>): <code>protect</code> (Bearer token → verify → load user → <code>req.user</code>) and <code>authorize(...roles)</code> (403 on role mismatch).</li>
+        <li><strong>Routes</strong> (<code>/api/auth</code>): <code>POST /register</code>, <code>POST /login</code> (uses <code>.select('+password')</code>, generic 401), <code>GET /me</code> (protected), test route <code>GET /teacher-ping</code> (teacher-only).</li>
+      </ul>
+      <p><span class="badge ok">Verified</span> All 7 PowerShell tests passed: teacher register, student register, duplicate email 409, login without password leak, <code>/me</code> 200, student → teacher route 403, teacher → teacher route 200. Password stored as bcrypt hash in Atlas.</p>
+    </div>
+
+    <div class="card">
+      <h3>C. Materials Module (PDF Upload &amp; Protected Download)</h3>
+      <ul>
+        <li><strong>Multer config</strong> (<code>config/multer.js</code>): disk storage in <code>server/uploads/</code>, timestamp-random safe filename, PDF mimetype/extension filter, 10 MB limit.</li>
+        <li><strong>Material model</strong>: <code>title</code>, <code>subject</code>, <code>description</code>, <code>fileName</code> (stored), <code>originalName</code>, <code>fileSize</code>, <code>mimeType</code>, <code>uploadedBy</code> (ref User), timestamps, index on <code>subject</code>.</li>
+        <li><strong>Controller</strong>: <code>uploadMaterial</code> (cleans up orphan file if title/subject missing), <code>getMaterials</code> (subject filter + title regex search, populated uploader), <code>getMaterialById</code>, <code>downloadMaterial</code> (<code>res.download</code> with original name), <code>deleteMaterial</code> (owner check + unlink file).</li>
+        <li><strong>Routes</strong> (<code>/api/materials</code>): <code>POST /</code> (teacher only, field <code>file</code>), <code>GET /</code> (auth), <code>GET /:id</code>, <code>GET /:id/download</code>, <code>DELETE /:id</code> (teacher owner).</li>
+        <li><code>uploads/.gitkeep</code> added; uploaded PDFs ignored by Git.</li>
+      </ul>
+      <p><span class="badge ok">Verified</span> Teacher upload 201 (Material ID <code>6b35631bf930ff47f3da3f45</code>), student upload 403, student list 200 with populated uploader, download &amp; auth behavior checked, <code>CastError</code> handled for invalid IDs.</p>
+    </div>
+
+    <div class="card">
+      <h3>D. Quiz, Attempt &amp; Weak-Topic Analytics Module</h3>
+      <ul>
+        <li><strong>Quiz model</strong>: <code>title</code>, <code>subject</code>, <code>topic</code>, <code>description</code>, <code>createdBy</code>, embedded <code>questions[]</code> (<code>questionText</code>, <code>options[]</code> min 2, <code>correctOptionIndex</code>), optional <code>material</code> ref, compound index <code>{ subject, topic }</code>.</li>
+        <li><strong>Attempt model</strong>: <code>quiz</code>, <code>student</code>, embedded <code>answers[]</code> (<code>questionIndex</code>, <code>selectedOptionIndex</code>, <code>isCorrect</code>), <code>score</code>, <code>totalQuestions</code>, <code>percentage</code>.</li>
+        <li><strong>Quiz controller</strong>: validates questions and <code>correctOptionIndex</code> bounds on create; <code>sanitizeForStudent()</code> strips <code>correctOptionIndex</code> from student responses; teacher delete restricted to creator.</li>
+        <li><strong>Attempt controller</strong>:
+          <ul>
+            <li><code>submitAttempt</code>: server-side grading (never trusts client), computes score &amp; percentage, returns attempt + per-question <code>breakdown</code> with correct option.</li>
+            <li><code>getMyAttempts</code>: student's attempt history.</li>
+            <li><code>getQuizAttempts</code>: teacher views attempts for their quiz with populated student name/email.</li>
+            <li><code>getMySummary</code>: aggregates average percentage by <code>subject::topic</code>, flags <code>weakTopics</code> (&lt; 60%), generates personalized <code>recommendations</code>.</li>
+          </ul>
+        </li>
+        <li><strong>Routes</strong>:
+          <ul>
+            <li><code>/api/quizzes</code>: POST (teacher), GET list, GET/:id, DELETE/:id (teacher), POST <code>/:id/attempts</code> (student), GET <code>/:id/attempts</code> (teacher).</li>
+            <li><code>/api/attempts</code>: <code>GET /my</code> (student), <code>GET /summary</code> (student).</li>
+          </ul>
+        </li>
+      </ul>
+      <p><span class="badge ok">Verified</span> Teacher created quiz (ID <code>6b3568a7852ba5eaf51c0751</code>, 2 questions). Student list confirmed no <code>correctOptionIndex</code>. Student submitted 1 correct / 1 wrong → <code>score: 1</code>, <code>percentage: 50</code>. Summary flagged <code>Python::Variables</code> at 50% in <code>weakTopics</code> with recommendation. Teacher saw populated student attempt.</p>
+    </div>
+
+    <div class="card">
+      <h3>E. Frontend Auth Foundation (React + Vite)</h3>
+      <ul>
+        <li>Vite React app in <code>client/</code>; installed <code>axios</code>, <code>react-router-dom</code>.</li>
+        <li><code>client/.env</code>: <code>VITE_API_URL=http://localhost:5000/api</code>.</li>
+        <li><code>src/api/client.js</code>: axios instance with request interceptor attaching <code>Bearer</code> token from <code>localStorage</code>.</li>
+        <li><code>src/context/AuthContext.jsx</code>: on mount, rehydrates user via <code>GET /auth/me</code> if token exists; exposes <code>login</code>, <code>register</code>, <code>logout</code>.</li>
+        <li><code>src/components/ProtectedRoute.jsx</code>: loading state, unauthenticated → <code>/login</code>, role mismatch → user's own dashboard.</li>
+        <li><code>src/components/Navbar.jsx</code>: role-specific links for student/teacher + user name/role + logout.</li>
+        <li>Pages: <code>Login.jsx</code>, <code>Register.jsx</code> (role selector), placeholder <code>StudentDashboard.jsx</code> and <code>TeacherDashboard.jsx</code>.</li>
+        <li>Routing in <code>App.jsx</code>: <code>/</code> redirect by auth/role, <code>/login</code>, <code>/register</code>, <code>/student/*</code>, <code>/teacher/*</code>.</li>
+        <li>Global styling in <code>src/styles.css</code> (cards, auth layout, tables, buttons, badges, alerts).</li>
+      </ul>
+      <p><span class="badge ok">Verified</span> Browser check: <code>localhost:5173/login</code> renders properly; logged in as <code>teacher@test.com</code> → redirected to <code>/teacher</code> with Navbar showing Dashboard, Upload Material, Create Quiz, <code>Ms. Sharma (teacher)</code>, Logout; navigating to <code>/teacher/create-quiz</code> keeps teacher shell; student/teacher role guard works.</p>
+    </div>
+
+    <h2>2. Architecture Snapshot</h2>
+    <pre>EduMentor-AI/
+├── client/                      # React + Vite
+│   ├── .env                     # VITE_API_URL=http://localhost:5000/api
+│   └── src/
+│       ├── api/client.js        # Axios instance + JWT interceptor
+│       ├── components/
+│       │   ├── Navbar.jsx
+│       │   └── ProtectedRoute.jsx
+│       ├── context/AuthContext.jsx
+│       ├── pages/
+│       │   ├── Login.jsx
+│       │   ├── Register.jsx
+│       │   ├── student/StudentDashboard.jsx   # placeholder
+│       │   └── teacher/TeacherDashboard.jsx   # placeholder
+│       ├── App.jsx
+│       ├── main.jsx
+│       └── styles.css
+│
+├── server/                      # Node + Express 5 + Mongoose 9
+│   ├── config/
+│   │   ├── db.js                # Mongo connection
+│   │   └── multer.js            # PDF upload config (10MB, uploads/)
+│   ├── controllers/
+│   │   ├── authController.js
+│   │   ├── materialController.js
+│   │   ├── quizController.js
+│   │   └── attemptController.js
+│   ├── middleware/auth.js       # protect + authorize(...roles)
+│   ├── models/
+│   │   ├── User.js
+│   │   ├── Material.js
+│   │   ├── Quiz.js
+│   │   └── Attempt.js
+│   ├── routes/
+│   │   ├── authRoutes.js
+│   │   ├── materialRoutes.js
+│   │   ├── quizRoutes.js
+│   │   └── attemptRoutes.js
+│   ├── uploads/                 # gitignored PDFs + .gitkeep
+│   ├── utils/jwt.js
+│   ├── .env                     # gitignored
+│   └── server.js
+│
+├── docs/Day1-Report.html
+├── .gitignore
+└── README.md                    # to be expanded on Day 3</pre>
+
+    <h2>3. Code0 AI Development Log (Activities 1–4)</h2>
+    <table>
+      <tr>
+        <th>#</th>
+        <th>Task</th>
+        <th>Prompt Summary</th>
+        <th>Code0 Suggestions</th>
+        <th>Independent Verification</th>
+        <th>Outcome</th>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>Architecture analysis</td>
+        <td>Analyze MERN architecture for EduMentor AI (student/teacher, PDFs, quizzes, AI Q&amp;A) — no code.</td>
+        <td>Single Express app, collections (Users, Materials, Quizzes, Attempts, Recommendations), Vite/React, Zod/Vitest, RAG for AI.</td>
+        <td>Compared against 72h scope; rejected overengineering; kept core collections and client/server split.</td>
+        <td>Adopted core architecture; deferred RAG/AI to Level 2 after CRUD works.</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Express server security &amp; structure review</td>
+        <td>Review Express 5.3 minimal server: cors, json, health, 404, error handler; suggest ordering/security/structure.</td>
+        <td>Add helmet, disable x-powered-by, rate limiting, 1MB body limit, explicit CORS origins, SyntaxError→400, split app/server, ApiError class, trust proxy, compression.</td>
+        <td>PowerShell checks confirmed helmet headers, no X-Powered-By, CORS allowed vs disallowed origins, RateLimit headers, 404 and malformed JSON 400.</td>
+        <td>Adopted helmet, rate limit, body limit, explicit CORS, JSON 400 handler. Deferred app/server split, ApiError, compression, trust proxy.</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>User schema &amp; auth review</td>
+        <td>Review User schema, Mongoose 9 compatibility, bcrypt pre-save hook, comparePassword, file responsibilities.</td>
+        <td><code>select: false</code> on password, <code>toJSON</code> transform, <code>isModified</code> guard, <code>.select('+password')</code> on login, E11000→409, async hook handling, file layout.</td>
+        <td>Tested register/login/duplicate/role guard; confirmed bcrypt hash in Atlas; caught duplicate index warning from combining <code>unique: true</code> + explicit <code>.index()</code>; removed <code>next()</code> from async hook for Mongoose 9.</td>
+        <td>Adopted schema, JWT utils, controller, protect/authorize, error mappings; rejected duplicate explicit index.</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>Materials upload module review</td>
+        <td>Review Multer diskStorage config, fileFilter, Material model, controller and routes for security/error handling.</td>
+        <td>Review requested (security: path traversal, MIME check, orphan cleanup, CastError; auth ownership).</td>
+        <td>Tested teacher upload 201, student upload 403, list populated uploader, download auth behavior, CastError 400.</td>
+        <td>Applied error handler updates; documented extension/MIME check limitation (dummy renamed PDFs pass).</td>
+      </tr>
+    </table>
+
+    <h2>4. Remaining Work — Resume Checklist (Day 2 / Final Push)</h2>
+    <table>
+      <tr><th>Priority</th><th>Task</th><th>Status</th></tr>
+      <tr><td>P0</td><td>Commit &amp; push React auth foundation (<code>client/</code>) to GitHub</td><td><span class="badge todo">Do First</span></td></tr>
+      <tr><td>P0</td><td><strong>Teacher Frontend</strong>: Upload Material page (FormData multipart to <code>POST /api/materials</code>), list/delete materials, Create Quiz dynamic question builder, Dashboard stats</td><td><span class="badge todo">Todo</span></td></tr>
+      <tr><td>P0</td><td><strong>Student Frontend</strong>: Materials list + download, Quizzes list, Take Quiz page (submit answers), Results breakdown, Performance page (attempts + weak topics + recommendations)</td><td><span class="badge todo">Todo</span></td></tr>
+      <tr><td>P0</td><td>Teacher view quiz attempts UI (populated student name/email, score, percentage)</td><td><span class="badge todo">Todo</span></td></tr>
+      <tr><td>P0</td><td>End-to-end browser workflow test: teacher upload → create quiz → student take quiz → view weak topics → teacher sees attempt</td><td><span class="badge todo">Todo</span></td></tr>
+      <tr><td>P1</td><td>Capture 4–6 screenshots: Login/Register, Student dashboard/materials/quiz result/performance, Teacher upload/create quiz/attempts</td><td><span class="badge todo">Todo</span></td></tr>
+      <tr><td>P1</td><td>Write full <code>README.md</code>: description, features, tech stack, architecture, setup/install, run instructions, screenshots, limitations, Code0 Activities 1–5</td><td><span class="badge todo">Todo</span></td></tr>
+      <tr><td>P1</td><td>Code0 Activity 5: Frontend component review + debugging/test review (document verified outcomes)</td><td><span class="badge todo">Todo</span></td></tr>
+      <tr><td>P2</td><td>Optional Level-2 AI: simple PDF text Q&amp;A or template quiz generation (only if core is stable)</td><td><span class="badge warn">Optional</span></td></tr>
+      <tr><td>P0</td><td><strong>Security finalize</strong>: rotate MongoDB password + <code>JWT_SECRET</code>; verify <code>.env</code> absent on GitHub; remove dummy <code>sample.pdf</code>/<code>downloaded.pdf</code>; ensure <code>uploads/*.pdf</code> ignored</td><td><span class="badge todo">Todo</span></td></tr>
+    </table>
+
+    <h2>5. Key Concepts for Interview Preparation</h2>
+    <div class="card">
+      <ul>
+        <li><strong>Why Express if Node.js exists?</strong> Node.js is a runtime with low-level <code>http</code> primitives. Express provides routing, middleware chaining, body parsing, and centralized error handling — avoiding hand-rolled HTTP boilerplate.</li>
+        <li><strong>Middleware order:</strong> helmet → cors → body parsers → rate limiter → routes → 404 → 4-arg error handler. CORS handles OPTIONS preflight before routes; Express identifies error middleware by its 4-argument signature.</li>
+        <li><strong>MERN login lifecycle:</strong> React sends JSON → Express parses/validates → Mongoose queries User → bcrypt compares hash → JWT signed and returned → React stores token and sends it as <code>Authorization: Bearer</code> on subsequent requests.</li>
+        <li><strong>Mongoose password safety:</strong> <code>select: false</code> excludes password by default; login explicitly opts in with <code>.select('+password')</code>; <code>toJSON</code> strips password as defense in depth; <code>isModified('password')</code> prevents double-hashing on updates.</li>
+        <li><strong>Duplicate email:</strong> Mongoose <code>unique: true</code> is a DB index, not a validator. Duplicate insert throws MongoDB error code <code>11000</code>; controller/error handler returns <code>409 Conflict</code>.</li>
+        <li><strong>Multer:</strong> handles <code>multipart/form-data</code>, not JSON. Stores file on disk and metadata in MongoDB — the two are separate concerns.</li>
+        <li><strong>Quiz security:</strong> <code>correctOptionIndex</code> is stripped for student responses before attempting; grading happens on the server after submission; client cannot see answers early.</li>
+        <li><strong>Weak-topic analytics:</strong> Attempts are aggregated by <code>subject::topic</code>; average percentage &lt; 60% is flagged as a weak topic and generates a recommendation — explainable, no black-box AI needed for core.</li>
+      </ul>
+    </div>
+
+    <h2>6. Commands Reference</h2>
+    <pre># Backend (terminal 1)
+cd server
+npm run dev                 # http://localhost:5000
+
+# Frontend (terminal 2)
+cd client
+npm run dev                 # http://localhost:5173
+
+# Health check
+Invoke-RestMethod http://localhost:5000/api/health
+
+# Git status / commit
+cd ..
+git status
+git add .
+git commit -m "message"
+git push</pre>
+
+    <footer>
+      EduMentor AI — Day 1 Report · Generated Dec 31, 2026 · Resume Day 2: Frontend feature pages, E2E testing, README, screenshots, credential rotation.
+    </footer>
+  </div>
+</body>
+</html>
