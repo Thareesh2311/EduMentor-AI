@@ -1,19 +1,18 @@
 # EduMentor AI
-### Intelligent Learning & Student Performance Platform
+### An intelligent learning and student-performance platform built with the MERN stack
 
-EduMentor AI is a full-stack MERN application with integrated Large Language Model (LLM) capabilities. It helps teachers manage learning materials and assessments while enabling students to study, test their knowledge, identify weak topics, and receive personalized AI-assisted study recommendations.
+I built EduMentor AI around a problem I have seen in the way students study: having a PDF or a set of notes does not automatically tell you whether you understood the topic or what you should revise next. Teachers also need a straightforward way to share material, prepare quizzes, and review how students are doing.
 
-> **Built as a practical software engineering assessment for Frigga Cloud Labs — Software Developer Intern.**
+This project brings those activities into one application. Teachers can upload study material and create quizzes; students can use the material, ask questions about PDFs, take quizzes, and review their performance. I built it as part of the **Software Developer Intern assessment for Frigga Cloud Labs**.
 
-- **Live App (Vercel):** https://your-vercel-url.vercel.app
-- **Backend API (Render):** https://edumentor-ai-ebkg.onrender.com/api/health
-- **GitHub:** https://github.com/Thareesh2311/EduMentor-AI
+> This README covers what I built, the technical choices I made, how I tested the main flows, and how I used Code0 as a development assistant.
 
 ---
 
 ## Table of Contents
 
 - [Overview](#overview)
+- [Why I built it](#why-i-built-it)
 - [Problem Statement](#problem-statement)
 - [Core Features](#core-features)
   - [Authentication and Role-Based Access](#authentication-and-role-based-access)
@@ -38,7 +37,7 @@ EduMentor AI is a full-stack MERN application with integrated Large Language Mod
 
 ## Overview
 
-EduMentor AI brings the teacher and student learning workflows into one application:
+I wanted the application to support both sides of the learning process, rather than make it just another place to upload PDFs. The main workflows are:
 
 1. Role-based content and assessment management for teachers and students.
 2. PDF study-material upload, download, and AI-assisted question answering.
@@ -456,13 +455,17 @@ Manual API tests were performed using PowerShell (`Invoke-RestMethod` / `curl.ex
 
 ---
 
-## AI-Assisted Development with Code0
+## How I used Code0 during development
 
-The Code0 (CodeZero) VS Code extension was used as an AI development assistant alongside manual implementation and independent verification.
+I used **Code0 (CodeZero), the VS Code extension**, as a development assistant while building this project. I did not treat it as a tool that should generate the whole application for me. I used it to review my approach, ask questions about parts of the code, and look for issues I might have missed.
 
-Code0 was not used to blindly generate the entire project. Suggestions were reviewed, tested, and then adopted, modified, or deferred based on the assessment scope and technical requirements.
+When Code0 suggested something, I still had to decide whether it made sense for this application. I compared the suggestion with the assessment requirements, the time available, and the versions of the libraries I was using. I then implemented the changes I considered useful and checked the behaviour with API requests or the browser. Some suggestions were adopted, while others were deliberately left for a future production version.
 
-### Development Activities
+### What I asked Code0 to help me review
+
+I started by asking for reviews rather than asking for complete code. That helped me keep the project structure and implementation decisions under my control. The table below summarises the main review sessions.
+
+The following are the main areas where I used it. I have included both the suggestions and what I did afterwards, because the review itself was only one part of the work.
 
 | # | Activity | Prompt / Review Focus | Code0 Suggestions | Independent Verification and Outcome |
 |---:|---|---|---|---|
@@ -474,7 +477,9 @@ Code0 was not used to blindly generate the entire project. Suggestions were revi
 
 ---
 
-## Known Limitations
+## Known Limitations and what I would improve next
+
+This is the version I completed for the assessment, not a claim that the application is production-complete. These are the gaps I am aware of and the improvements I would prioritise if I continued the project.
 
 1. **Scanned or image-only PDFs require OCR**  
    Text extraction uses `pdf-parse`. Text-based PDFs work, but scanned PDFs without an embedded text layer return a `400` error because OCR (for example, Tesseract) is not integrated.
@@ -500,14 +505,14 @@ Code0 was not used to blindly generate the entire project. Suggestions were revi
 8. **PDF validation depth**  
    Upload validation checks the PDF MIME type, `.pdf` extension, and 10 MB size limit. It does not inspect the PDF binary magic bytes (`%PDF-`).
 
----
 
-## Author
+## About me
 
-**Thareesh Kumar**
-
-Software Developer Intern Assessment — Frigga Cloud Labs
+I'm **Thareesh Kumar**, and I built EduMentor AI as part of the **Software Developer Intern assessment for Frigga Cloud Labs**.
 
 - **GitHub:** [Thareesh2311/EduMentor-AI](https://github.com/Thareesh2311/EduMentor-AI)
 
 ---
+
+
+**Repository:** https://github.com/Thareesh2311/EduMentor-AI
