@@ -5,6 +5,10 @@ EduMentor AI is a full-stack MERN application with integrated Large Language Mod
 
 > **Built as a practical software engineering assessment for Frigga Cloud Labs — Software Developer Intern.**
 
+- **Live App (Vercel):** https://your-vercel-url.vercel.app
+- **Backend API (Render):** https://edumentor-ai-ebkg.onrender.com/api/health
+- **GitHub:** https://github.com/Thareesh2311/EduMentor-AI
+
 ---
 
 ## Table of Contents
